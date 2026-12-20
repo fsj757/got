@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#10171c">
+  <title>最后的竞技场 | Battle Royale Arena</title>
+  <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <main id="game" aria-label="第一人称大逃杀竞技场">
+    <canvas id="view" aria-label="游戏画面"></canvas>
+    <div class="vignette" aria-hidden="true"></div>
+    <div id="hud" class="hud hidden">
+      <div class="topline">
+        <div class="stat-card"><span class="label">幸存者</span><strong id="alive">—</strong></div>
+        <div class="stat-card zone-card"><span class="label">安全区收缩</span><strong id="zone">—</strong></div>
+        <div class="stat-card"><span class="label">击倒</span><strong id="kills">0</strong></div>
+      </div>
+      <div class="crosshair" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div id="hitmarker" class="hitmarker" aria-hidden="true">×</div>
+      <div class="bottomline">
+        <div class="health-box"><span class="label">生命值</span><div class="health-track"><div id="healthbar"></div></div><strong id="health">100</strong></div>
+        <div class="ammo-box"><span class="label">弹药</span><strong id="ammo">12 <small>/ 12</small></strong><span id="reload" class="reload"></span></div>
+      </div>
+      <div id="message" class="message"></div>
+      <div id="joystick" class="joystick" aria-label="移动虚拟摇杆"><div class="stick"></div></div>
+      <button id="fireButton" class="fire-button" aria-label="开火">FIRE</button>
+      <div class="mobile-hint">拖动右侧视角 · 摇杆移动</div>
+    </div>
+    <section id="overlay" class="overlay">
+      <div class="panel">
+        <div class="eyebrow">LAST PLAYER STANDING</div>
+        <h1 id="title">最后的<br><em>竞技场</em></h1>
+        <p id="subtitle">落地、搜寻、交战。别让毒圈追上你。</p>
+        <div class="controls"><span><b>W A S D</b> 移动</span><span><b>鼠标</b> 瞄准</span><span><b>左键</b> 射击</span><span><b>R</b> 装弹</span></div>
+        <button id="startButton" class="start-button">进入战场 <span>→</span></button>
+        <p class="touch-note">手机：左侧摇杆移动，拖动右侧转向，按 FIRE 射击</p>
+      </div>
+    </section>
+    <div id="toast" class="toast"></div>
+  </main>
+</body>
+</html>
